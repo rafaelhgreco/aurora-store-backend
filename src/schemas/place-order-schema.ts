@@ -5,6 +5,7 @@ export const PlaceOrderSchema = z.object({
 	telephoneNumber: z.string(),
 	city: z.string(),
 	address: z.string().optional(),
+	abandonedCart: z.boolean().optional(),
 	items: z
 		.array(
 			z.object({
