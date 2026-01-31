@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { v4 as uuidv4 } from 'uuid';
-import { Size } from "../types/size.types"; // Re-add import
+import { Size } from "../types/size.types";
+
 import { IOrderRepository } from "../interfaces/order-repository.interface";
 import { IWhatsAppService } from "../interfaces/whatsapp-service.interface";
 import { PlaceOrderSchema } from "../schemas/place-order-schema";
@@ -30,11 +31,13 @@ export class PlaceOrderUseCase {
             input.name,
             input.telephoneNumber,
             items,
-            'PENDING',
-            'WAIT_WHATSAPP',
-            new Date()
+            "PENDING",
+            "WAIT_WHATSAPP",
+            new Date(),
+            input.abandonedCart
         );
 
+        // caminho feliz
         await this.orderRepository.save(order);
 
         const message = `Hello ${input.name}, your order (ID: ${order.id}) has been registered!`;

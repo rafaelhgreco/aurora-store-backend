@@ -13,5 +13,6 @@ export class OrderEntity {
 		public status: CheckoutStatus,
 		public statusIntention: StatusIntention,
 		public readonly createdAt: Date,
-	) {}
+		public readonly abandonedCart: boolean = false,
+	) { }
 }

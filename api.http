@@ -21,3 +21,34 @@ Content-Type: application/json
     }
   ]
 }
+
+### Create Order - Validation Error (Missing Fields)
+POST http://localhost:3000/orders
+Content-Type: application/json
+
+{
+  "name": "Invalid Order",
+  "items": []
+}
+
+### Create Abandoned Order
+POST http://localhost:3000/orders/abandoned
+Content-Type: application/json
+
+{
+  "name": "John Doe",
+  "telephoneNumber": "11999999999",
+  "city": "Sao Paulo",
+  "address": "Rua Exemplo, 123",
+  "abandonedCart": true,
+  "items": [
+    {
+      "id": "1",
+      "name": "Camiseta",
+      "quantity": 1,
+      "price": 50,
+      "size": "P",
+      "color": "White"
+    }
+  ]
+}
